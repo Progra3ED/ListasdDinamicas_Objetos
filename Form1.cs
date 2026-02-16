@@ -27,8 +27,14 @@ namespace ListasdDinamicas_Objetos
 
         private void Mostrar()
         {
+            //Muestra los datos de la lista en el gridview
             dataGridView1.DataSource = null;
             dataGridView1.DataSource = personas;
+            //Muestra los datos de la lista en el combobox
+            comboBox1.DataSource = null;
+            comboBox1.ValueMember = "Nombre";
+            comboBox1.SelectedValue = "Dpi";
+            comboBox1.DataSource = personas;
         }
 
         private void buttonIngreso_Click(object sender, EventArgs e)
@@ -108,6 +114,20 @@ namespace ListasdDinamicas_Objetos
             reader.Close();
 
             Mostrar();
+        }
+
+        private void buttonBuscar_Click(object sender, EventArgs e)
+        {
+            string dpiBuscar = textBoxBorrar.Text;
+            Persona personaEncontrada = personas.Find(p => p.Dpi == dpiBuscar);
+
+            if (personaEncontrada == null)
+            {
+                MessageBox.Show("No existe esa persona");
+            }
+            else {
+                MessageBox.Show("La persona si existe");
+            }
         }
     }
 }
